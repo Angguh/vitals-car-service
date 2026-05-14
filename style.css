@@ -1,0 +1,620 @@
+/* --- PALET WARNA RESMI VTC AUTOWORKS ---
+     Navy Blue    : #002B45
+     Retro Red    : #B21E1E
+     Vintage Gold : #C9A24D
+     Cream        : #F2E6C9
+     Dark Wood    : #6B3E1E
+------------------------------------------------ */
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f4f9;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 43, 69, 0.1);
+  border-radius: 8px;
+  border-top: 5px solid #002b45;
+}
+
+/* --- AREA KONTROL MODE (TIDAK TERCETAK) --- */
+
+.mode-box {
+  background-color: #002b45;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 4px solid #c9a24d;
+}
+
+.mode-box label {
+  color: #f2e6c9;
+  font-size: 1.1em;
+  margin: 0;
+  font-weight: bold;
+}
+
+.mode-select {
+  padding: 10px;
+  font-size: 1em;
+  font-weight: bold;
+  border-radius: 4px;
+  border: none;
+  background-color: #f2e6c9;
+  color: #002b45;
+  cursor: pointer;
+}
+
+/* --- AREA FORM INPUT --- */
+
+.no-print-area {
+  margin-bottom: 30px;
+  background-color: #f2e6c9;
+  padding: 20px;
+  border-radius: 6px;
+  border-left: 4px solid #b21e1e;
+}
+
+.no-print-area h2 {
+  margin-top: 0;
+  color: #002b45;
+  border-bottom: 2px solid #c9a24d;
+  padding-bottom: 10px;
+}
+
+.form-section {
+  margin-bottom: 15px;
+}
+
+.form-section h4 {
+  margin: 10px 0 5px 0;
+  color: #002b45;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 10px;
+}
+
+label {
+  font-size: 0.9em;
+  font-weight: bold;
+  color: #555;
+  display: block;
+  margin-bottom: 3px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* --- BUTTON --- */
+
+button {
+  cursor: pointer;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.btn-add {
+  background-color: #002b45;
+  color: white;
+}
+
+.btn-add:hover {
+  background-color: #001a2e;
+}
+
+.btn-print {
+  background-color: #b21e1e;
+  color: white;
+  width: 100%;
+  font-size: 1.1em;
+  padding: 12px;
+  margin-top: 20px;
+  border-bottom: 3px solid #6b3e1e;
+}
+
+.btn-print:hover {
+  background-color: #911818;
+}
+
+.btn-del {
+  background-color: #e74c3c;
+  color: white;
+  padding: 2px 8px;
+  font-size: 0.8em;
+}
+
+/* --- SIGNATURE UI CONTROLS --- */
+
+.sig-container {
+  background: white;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  text-align: center;
+}
+
+.sig-pad {
+  border: 2px dashed #002b45;
+  background-color: #fff;
+  cursor: crosshair;
+  display: block;
+  margin: 0 auto 5px auto;
+  max-width: 100%;
+}
+
+.btn-clear-sig {
+  background-color: #e74c3c;
+  color: white;
+  padding: 4px 10px;
+  font-size: 0.8em;
+  margin-top: 5px;
+}
+
+.stamp-toggle-box {
+  background: #fff;
+  padding: 15px 12px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  display: flex;
+  justify-content: center;
+}
+
+.stamp-toggle-box input[type="checkbox"] {
+  width: auto;
+  transform: scale(1.3);
+  cursor: pointer;
+}
+
+.stamp-toggle-box label {
+  display: inline;
+  cursor: pointer;
+  color: #002b45;
+  margin: 0;
+}
+
+/* --- AREA CETAK --- */
+
+.printable-area {
+  background: white;
+  color: #333;
+  line-height: 1.5;
+  font-size: 14px;
+  padding: 10px;
+}
+
+.printable-area img {
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+}
+
+/* --- HEADER --- */
+
+.header-table {
+  width: 100%;
+  border-bottom: 3px double #002b45;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.header-table td {
+  vertical-align: middle;
+}
+
+.logo-placeholder img {
+  max-height: 85px;
+  width: auto;
+}
+
+.company-title {
+  font-size: 24px;
+  font-weight: 900;
+  color: #002b45;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.company-sub {
+  font-size: 12px;
+  font-weight: bold;
+  color: #c9a24d;
+  letter-spacing: 2px;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.company-contact {
+  font-size: 12px;
+  color: #555;
+  margin-top: 5px;
+}
+
+/* --- JUDUL DOKUMEN --- */
+
+.doc-title-container {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.doc-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #002b45;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.doc-subtitle {
+  font-size: 12px;
+  color: #777;
+  margin: 0;
+}
+
+/* --- INFO TABLE --- */
+
+.info-table {
+  width: 100%;
+  margin-bottom: 20px;
+  border-collapse: collapse;
+}
+
+.info-table td {
+  padding: 4px 8px;
+  vertical-align: top;
+}
+
+.info-label {
+  width: 18%;
+  font-weight: bold;
+  color: #002b45;
+}
+
+.info-value {
+  width: 32%;
+  border-bottom: 1px dotted #ccc;
+}
+
+/* --- SECTION TITLE --- */
+
+.section-title {
+  font-size: 14px;
+  font-weight: bold;
+  background-color: #002b45;
+  color: white;
+  padding: 6px 10px;
+  margin-top: 15px;
+  margin-bottom: 10px;
+  border-left: 5px solid #c9a24d;
+}
+
+/* --- TABLE --- */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid #ccc;
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 12px;
+}
+
+.data-table th {
+  background-color: #f2e6c9;
+  color: #002b45;
+  font-weight: bold;
+}
+
+.data-table td.center {
+  text-align: center;
+}
+
+.data-table tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.total-row td {
+  font-weight: bold;
+  background-color: #f2e6c9;
+  color: #002b45;
+}
+
+.total-val {
+  text-align: right;
+  font-size: 1.1em;
+}
+
+/* --- NOTES --- */
+
+.notes-box {
+  border: 1px solid #ddd;
+  padding: 10px;
+  min-height: 50px;
+  background-color: #fff;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+/* --- SIGNATURE TABLE & SPACE (TAMPILAN WEB UTAMA) --- */
+
+.signature-table {
+  width: 100%;
+  max-width: 580px;
+  margin: 30px auto 10px auto;
+  text-align: center;
+  page-break-inside: avoid;
+  border-collapse: collapse;
+}
+
+.signature-table td {
+  width: 50%;
+  padding: 10px 15px;
+  vertical-align: bottom;
+  position: relative;
+}
+
+.sign-space {
+  height: 120px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 220px;
+  margin: 0 auto;
+}
+
+/* TTD BENGKEL VTC */
+.rendered-sig-vtc {
+  max-height: 95px;
+  max-width: 180px;
+  width: auto;
+  height: auto;
+  position: relative;
+  z-index: 1;
+  mix-blend-mode: multiply;
+  display: inline-block;
+}
+
+/* TTD CUSTOMER */
+.rendered-sig {
+  max-height: 85px;
+  max-width: 180px;
+  width: auto;
+  height: auto;
+  position: relative;
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+
+/* STEMPEL VTC */
+.stamp-overlay {
+  position: absolute;
+  top: 50%;
+  left: 37.5%;
+  margin-left: -35px;
+  transform: translate(-50%, -50%) rotate(-2deg);
+  width: 130px !important;
+  height: auto !important;
+  max-width: 130px !important;
+  z-index: 2;
+  pointer-events: none;
+  display: none;
+  mix-blend-mode: multiply;
+}
+
+/* --- NAMA TTD --- */
+
+.sign-name {
+  font-weight: bold;
+  text-decoration: underline;
+  color: #002b45;
+  display: block;
+}
+
+.sign-role {
+  font-size: 12px;
+  color: #666;
+}
+
+/* --- HIDDEN --- */
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+@media screen and (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    padding: 15px;
+    border-radius: 0;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .header-table tr,
+  .header-table td {
+    display: block;
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  .logo-placeholder {
+    margin-bottom: 10px;
+  }
+
+  .company-title {
+    font-size: 20px;
+  }
+
+  .company-sub {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .company-contact {
+    font-size: 11px;
+  }
+
+  .info-table,
+  .info-table tr,
+  .info-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .info-label {
+    font-weight: bold;
+    margin-top: 8px;
+  }
+
+  .info-value {
+    border-bottom: 1px dotted #ccc;
+    padding-bottom: 5px;
+  }
+
+  .data-table {
+    font-size: 12px;
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 5px;
+  }
+
+  .signature-table,
+  .signature-table tr,
+  .signature-table td {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  .signature-table td {
+    margin-bottom: 25px;
+  }
+
+  .sign-space {
+    height: 80px;
+  }
+
+  .sig-pad {
+    width: 100%;
+    height: auto;
+  }
+
+  button {
+    width: 100%;
+    margin-top: 5px;
+  }
+
+  .btn-del {
+    width: auto;
+  }
+
+  .mode-box {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .mode-select {
+    width: 100%;
+  }
+
+  .doc-title {
+    font-size: 16px;
+  }
+
+  .doc-subtitle {
+    font-size: 11px;
+  }
+}
+
+/* =========================
+   PRINT BAWAAN (FALLBACK)
+========================= */
+
+@media print {
+  body {
+    background: white;
+    padding: 0;
+  }
+
+  .container {
+    box-shadow: none;
+    border-radius: 0;
+    border-top: none;
+  }
+
+  .no-print-area,
+  .mode-box,
+  .btn-print {
+    display: none !important;
+  }
+
+  .printable-area {
+    padding: 0;
+  }
+
+  .stamp-overlay,
+  .rendered-sig-vtc,
+  .rendered-sig {
+    background-color: transparent !important;
+    background: transparent !important;
+    mix-blend-mode: normal !important;
+  }
+}
