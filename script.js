@@ -8,20 +8,15 @@ function generateDocNo(tipe) {
   const d = new Date();
   const tahun = d.getFullYear();
   const tanggal = String(d.getDate()).padStart(2, "0");
-  const bulan = String(d.getMonth() + 1).padStart(2, "0"); // Bulan dimulai dari 0
-
-  // Format akhir: VTC - Tipe - Tahun - Tanggal - Bulan - 001
+  const bulan = String(d.getMonth() + 1).padStart(2, "0");
   return `VTC-${tipe}-${tahun}-${tanggal}-${bulan}-001`;
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  // Setel tanggal hari ini secara otomatis saat dimuat
   document.getElementById("inDate").value = new Date()
     .toISOString()
     .split("T")[0];
-
-  toggleMode(); // Jalankan sinkronisasi mode
-  initClientSignaturePad(); // Inisialisasi Kanvas Tanda Tangan
+  toggleMode();
 });
 
 let partsList = [];
@@ -29,88 +24,66 @@ let partsList = [];
 // ================= FUNGSI PERGANTIAN MODE =================
 function toggleMode() {
   const mode = document.getElementById("appMode").value;
-
-  const formHidran = document.getElementById("formGroupHidran");
-  const formUmum = document.getElementById("formGroupUmum");
-  const formTitle = document.getElementById("formTitle");
-  const lblInputClient = document.getElementById("lblInputClient");
-  const lblInputPIC = document.getElementById("lblInputPIC");
-
-  const outTitle = document.getElementById("outTitle");
-  const outSubtitle = document.getElementById("outSubtitle");
-  const printHidran = document.getElementById("printGroupHidran");
-  const lblOutClient = document.getElementById("lblOutClient");
-
-  const lblOutField1 = document.getElementById("lblOutField1");
-  const lblOutField2 = document.getElementById("lblOutField2");
-  const lblOutField3 = document.getElementById("lblOutField3");
-
-  const titleNotes = document.getElementById("titleNotes");
-  const titleParts = document.getElementById("titleParts");
-  const lblTextSignRight = document.getElementById("lblTextSignRight");
-  const lblRoleRight = document.getElementById("lblRoleRight");
-
   const currentNoDoc = document.getElementById("inNoDoc").value;
 
+  // Pastikan kolom cetak TTD selalu Kanan-Kiri
+  document.getElementById("clientSigCol").classList.remove("hidden");
+  document.getElementById("techSigCol").style.width = "50%";
+
   if (mode === "hidran") {
-    formTitle.innerText = "Panel Laporan Maintenance Hidrant";
-    lblInputClient.innerText = "Perusahaan Klien (PT)";
-    lblInputPIC.innerText = "Nama PIC (Pengawas Area)";
-    formHidran.classList.remove("hidden");
-    formUmum.classList.add("hidden");
-
-    outTitle.innerText = "Berita Acara & Nota Pemeliharaan Hidrant";
-    outSubtitle.innerText =
+    document.getElementById("formTitle").innerText =
+      "Panel Laporan Maintenance Hidrant";
+    document.getElementById("lblInputClient").innerText =
+      "Perusahaan Klien (PT)";
+    document.getElementById("lblInputPIC").innerText =
+      "Nama PIC (Pengawas Area)";
+    document.getElementById("formGroupHidran").classList.remove("hidden");
+    document.getElementById("formGroupUmum").classList.add("hidden");
+    document.getElementById("outTitle").innerText =
+      "Berita Acara & Nota Pemeliharaan Hidrant";
+    document.getElementById("outSubtitle").innerText =
       "Laporan Inspeksi Berkala & Pengujian Mesin Penggerak";
-    lblOutClient.innerText = "Perusahaan";
+    document.getElementById("lblOutClient").innerText = "Perusahaan";
+    document.getElementById("lblOutField1").innerText = "Lokasi Area";
+    document.getElementById("lblOutField2").innerText = "Tipe Mesin";
+    document.getElementById("lblOutField3").innerText = "Hour Meter (HM)";
+    document.getElementById("printGroupHidran").classList.remove("hidden");
+    document.getElementById("titleNotes").innerText =
+      "C. CATATAN ANALISIS & REKOMENDASI";
+    document.getElementById("titleParts").innerText =
+      "D. RINCIAN PENGGUNAAN SUKU CADANG & JASA";
+    document.getElementById("lblTextSignRight").innerText =
+      "Diperiksa & Disetujui Oleh,";
+    document.getElementById("lblRoleRight").innerText =
+      "Supervisor / Penanggung Jawab Area";
 
-    lblOutField1.innerText = "Lokasi Area";
-    lblOutField2.innerText = "Tipe Mesin";
-    lblOutField3.innerText = "Hour Meter (HM)";
-
-    printHidran.classList.remove("hidden");
-    titleNotes.innerText = "C. CATATAN ANALISIS & REKOMENDASI";
-    titleParts.innerText = "D. RINCIAN PENGGUNAAN SUKU CADANG & JASA";
-
-    lblTextSignRight.innerText = "Diperiksa & Disetujui Oleh,";
-    lblRoleRight.innerText = "Supervisor / Penanggung Jawab Area";
-
-    // Pengecekan penomoran otomatis VTC untuk Hidrant
-    if (
-      !currentNoDoc ||
-      currentNoDoc.includes("SRV") ||
-      currentNoDoc.includes("VCS")
-    ) {
+    if (!currentNoDoc || currentNoDoc.includes("SRV")) {
       document.getElementById("inNoDoc").value = generateDocNo("HM");
     }
   } else {
-    formTitle.innerText = "Panel Nota Servis Kendaraan";
-    lblInputClient.innerText = "Nama Pelanggan";
-    lblInputPIC.innerText = "No. HP Pelanggan";
-    formHidran.classList.add("hidden");
-    formUmum.classList.remove("hidden");
+    document.getElementById("formTitle").innerText =
+      "Panel Nota Servis Kendaraan";
+    document.getElementById("lblInputClient").innerText = "Nama Pelanggan";
+    document.getElementById("lblInputPIC").innerText = "No. HP Pelanggan";
+    document.getElementById("formGroupHidran").classList.add("hidden");
+    document.getElementById("formGroupUmum").classList.remove("hidden");
+    document.getElementById("outTitle").innerText =
+      "Nota & Rincian Servis Kendaraan";
+    document.getElementById("outSubtitle").innerText =
+      "Faktur Penjualan Suku Cadang & Jasa Bengkel";
+    document.getElementById("lblOutClient").innerText = "Pelanggan";
+    document.getElementById("lblOutField1").innerText = "Plat Nomor";
+    document.getElementById("lblOutField2").innerText = "Merek / Tipe";
+    document.getElementById("lblOutField3").innerText = "Kilometer (KM)";
+    document.getElementById("printGroupHidran").classList.add("hidden");
+    document.getElementById("titleNotes").innerText =
+      "A. CATATAN & KELUHAN SERVIS";
+    document.getElementById("titleParts").innerText =
+      "B. RINCIAN BIAYA SUKU CADANG & JASA";
+    document.getElementById("lblTextSignRight").innerText = "Diterima Oleh,";
+    document.getElementById("lblRoleRight").innerText = "Pemilik Kendaraan";
 
-    outTitle.innerText = "Nota & Rincian Servis Kendaraan";
-    outSubtitle.innerText = "Faktur Penjualan Suku Cadang & Jasa Bengkel";
-    lblOutClient.innerText = "Pelanggan";
-
-    lblOutField1.innerText = "Plat Nomor";
-    lblOutField2.innerText = "Merek / Tipe";
-    lblOutField3.innerText = "Kilometer (KM)";
-
-    printHidran.classList.add("hidden");
-    titleNotes.innerText = "A. CATATAN & KELUHAN SERVIS";
-    titleParts.innerText = "B. RINCIAN BIAYA SUKU CADANG & JASA";
-
-    lblTextSignRight.innerText = "Diterima Oleh,";
-    lblRoleRight.innerText = "Pemilik Kendaraan";
-
-    // Pengecekan penomoran otomatis VTC untuk Servis
-    if (
-      !currentNoDoc ||
-      currentNoDoc.includes("HM") ||
-      currentNoDoc.includes("VCS")
-    ) {
+    if (!currentNoDoc || currentNoDoc.includes("HM")) {
       document.getElementById("inNoDoc").value = generateDocNo("SRV");
     }
   }
@@ -140,18 +113,16 @@ function updateDoc() {
   const clientName =
     document.getElementById("inClient").value ||
     (mode === "hidran" ? "PT Klien" : "Pelanggan");
-  const picName =
-    document.getElementById("inPIC").value ||
-    (mode === "hidran" ? "_______________________" : "");
 
-  if (mode === "hidran") {
-    document.getElementById("lblSignClientCompany").innerText = clientName;
-    document.getElementById("lblSignPIC").innerText = picName;
-    document.getElementById("lblSignPIC").style.display = "inline";
-  } else {
-    document.getElementById("lblSignClientCompany").innerText = clientName;
-    document.getElementById("lblSignPIC").style.display = "none";
-  }
+  // PERBAIKAN: Selalu berikan garis bawah default (_______) jika kosong, di kedua mode (Umum & PT)
+  const picName =
+    document.getElementById("inPIC").value || "_______________________";
+
+  document.getElementById("lblSignClientCompany").innerText = clientName;
+  document.getElementById("lblSignPIC").innerText = picName;
+
+  // PERBAIKAN: Pastikan elemen nama selalu dimunculkan agar garis bawahnya terlihat
+  document.getElementById("lblSignPIC").style.display = "block";
 
   if (mode === "hidran") {
     document.getElementById("outValField1").innerText =
@@ -206,96 +177,6 @@ function toggleSigVTC() {
   if (sigImg) sigImg.style.display = isChecked ? "inline-block" : "none";
 }
 
-// ================= FITUR DIGITAL SIGNATURE (CANVAS) =================
-let clientCanvas, clientCtx;
-let isDrawing = false;
-
-function initClientSignaturePad() {
-  clientCanvas = document.getElementById("clientSigPad");
-  clientCtx = clientCanvas.getContext("2d");
-
-  clientCanvas.addEventListener("mousedown", startDrawing);
-  clientCanvas.addEventListener("mousemove", draw);
-  clientCanvas.addEventListener("mouseup", stopDrawing);
-  clientCanvas.addEventListener("mouseout", stopDrawing);
-
-  clientCanvas.addEventListener("touchstart", startDrawingTouch, {
-    passive: false,
-  });
-  clientCanvas.addEventListener("touchmove", drawTouch, {
-    passive: false,
-  });
-  clientCanvas.addEventListener("touchend", stopDrawing);
-}
-
-function getMousePos(canvas, evt) {
-  const rect = canvas.getBoundingClientRect();
-  return { x: evt.clientX - rect.left, y: evt.clientY - rect.top };
-}
-
-function getTouchPos(canvas, evt) {
-  const rect = canvas.getBoundingClientRect();
-  return {
-    x: evt.touches[0].clientX - rect.left,
-    y: evt.touches[0].clientY - rect.top,
-  };
-}
-
-function startDrawing(e) {
-  isDrawing = true;
-  const pos = getMousePos(clientCanvas, e);
-  clientCtx.beginPath();
-  clientCtx.moveTo(pos.x, pos.y);
-}
-
-function startDrawingTouch(e) {
-  e.preventDefault();
-  isDrawing = true;
-  const pos = getTouchPos(clientCanvas, e);
-  clientCtx.beginPath();
-  clientCtx.moveTo(pos.x, pos.y);
-}
-
-function draw(e) {
-  if (!isDrawing) return;
-  const pos = getMousePos(clientCanvas, e);
-  clientCtx.lineWidth = 2.5;
-  clientCtx.lineCap = "round";
-  clientCtx.lineJoin = "round";
-  clientCtx.strokeStyle = "#002B45";
-  clientCtx.lineTo(pos.x, pos.y);
-  clientCtx.stroke();
-  syncClientSig();
-}
-
-function drawTouch(e) {
-  if (!isDrawing) return;
-  e.preventDefault();
-  const pos = getTouchPos(clientCanvas, e);
-  clientCtx.lineWidth = 2.5;
-  clientCtx.lineCap = "round";
-  clientCtx.lineJoin = "round";
-  clientCtx.strokeStyle = "#002B45";
-  clientCtx.lineTo(pos.x, pos.y);
-  clientCtx.stroke();
-  syncClientSig();
-}
-
-function stopDrawing() {
-  isDrawing = false;
-}
-
-function clearClientSig() {
-  clientCtx.clearRect(0, 0, clientCanvas.width, clientCanvas.height);
-  const img = document.getElementById("renderedClientSig");
-  img.removeAttribute("src");
-}
-
-function syncClientSig() {
-  const dataUrl = clientCanvas.toDataURL("image/png");
-  document.getElementById("renderedClientSig").src = dataUrl;
-}
-
 // ================= DATA LOGIKA TABEL =================
 function addPart() {
   const desc = document.getElementById("partDesc").value.trim();
@@ -345,80 +226,57 @@ function renderParts() {
   document.getElementById("lblGrandTotal").innerText = formatRupiah(grandTotal);
 }
 
-// ================= DOWNLOAD PDF (OFF-SCREEN CLONE & AUTO-FIT) =================
+// ================= DOWNLOAD PDF (DIRECT SCREEN CAPTURE) =================
 async function downloadPDF() {
-  const originalElement = document.querySelector(".printable-area");
-  if (!originalElement) return;
+  const printArea = document.querySelector(".printable-area");
+  if (!printArea) return;
+
+  const delButtons = printArea.querySelectorAll(".btn-del-cell, .btn-del");
+  delButtons.forEach((el) => (el.style.display = "none"));
+
+  const sigVTC = printArea.querySelector("#outSigVTCImage");
+  const isSigVTCVisible = document.getElementById("chkSigVTC").checked;
+  if (sigVTC) {
+    sigVTC.style.display = isSigVTCVisible ? "inline-block" : "none";
+  }
+
+  const stamp = printArea.querySelector(".stamp-overlay");
+  const isStampVisible = document.getElementById("chkStamp").checked;
+  if (stamp && isStampVisible) {
+    Object.assign(stamp.style, {
+      display: "block",
+      position: "absolute",
+      width: "130px",
+      height: "auto",
+      left: "50%",
+      top: "37.5%",
+      marginLeft: "-35px",
+      transform: "translate(-50%, -50%) rotate(-2deg)",
+      zIndex: "2",
+    });
+  } else if (stamp) {
+    stamp.style.display = "none";
+  }
+
+  // --- TRIK AGAR UKURAN SAMA DARI HP MAUPUN PC ---
+  const originalCSSText = printArea.style.cssText;
+
+  printArea.style.width = "800px";
+  printArea.style.maxWidth = "800px";
+  printArea.style.margin = "0 auto";
+  printArea.style.padding = "20px";
+
+  await new Promise((resolve) => setTimeout(resolve, 300));
 
   try {
-    const clonedElement = originalElement.cloneNode(true);
-
-    Object.assign(clonedElement.style, {
-      position: "absolute",
-      top: "-9999px",
-      left: "0",
-      width: "800px",
-      maxWidth: "800px",
-      backgroundColor: "#ffffff",
-      padding: "20px",
-      boxSizing: "border-box",
-      margin: "0",
-    });
-
-    const delButtons = clonedElement.querySelectorAll(
-      ".btn-del-cell, .btn-del"
-    );
-    delButtons.forEach((el) => (el.style.display = "none"));
-
-    const sigTable = clonedElement.querySelector(".signature-table");
-    if (sigTable) {
-      sigTable.style.width = "560px";
-      sigTable.style.maxWidth = "560px";
-      sigTable.style.margin = "30px auto 0 auto";
-    }
-
-    // TERAPKAN STATUS VISIBILITAS TANDA TANGAN VTC PADA KLONINGAN
-    const sigVTC = clonedElement.querySelector("#outSigVTCImage");
-    const isSigVTCVisible = document.getElementById("chkSigVTC").checked;
-    if (sigVTC) {
-      sigVTC.style.display = isSigVTCVisible ? "inline-block" : "none";
-    }
-
-    // TERAPKAN STATUS VISIBILITAS & POSISI STEMPEL PADA KLONINGAN
-    const stamp = clonedElement.querySelector(".stamp-overlay");
-    const isStampVisible = document.getElementById("chkStamp").checked;
-
-    if (stamp && isStampVisible) {
-      Object.assign(stamp.style, {
-        display: "block",
-        position: "absolute",
-        width: "130px",
-        height: "auto",
-        left: "37.5%",
-        top: "50%",
-        marginLeft: "-35px",
-        marginTop: "0px",
-        transform: "translate(-50%, -50%) rotate(-2deg)",
-        mixBlendMode: "normal",
-        opacity: "1",
-        zIndex: "2",
-      });
-    } else if (stamp) {
-      stamp.style.display = "none";
-    }
-
-    document.body.appendChild(clonedElement);
-    await new Promise((resolve) => setTimeout(resolve, 300));
-
-    const canvas = await html2canvas(clonedElement, {
+    const canvas = await html2canvas(printArea, {
       scale: 2,
       useCORS: true,
       backgroundColor: "#ffffff",
-      logging: false,
+      windowWidth: 1024,
     });
 
     const imgData = canvas.toDataURL("image/png");
-
     const pdf = new window.jspdf.jsPDF({
       orientation: "portrait",
       unit: "mm",
@@ -440,7 +298,6 @@ async function downloadPDF() {
       let position = 10;
       pdf.addImage(imgData, "PNG", 10, position, imgWidth, imgHeight);
       heightLeft -= maxPdfHeight;
-
       while (heightLeft > 0) {
         position = heightLeft - imgHeight + 10;
         pdf.addPage();
@@ -449,20 +306,19 @@ async function downloadPDF() {
       }
     }
 
-    // NAMA FILE INVOICE UTAMA MENGGUNAKAN VTC
     const noDoc = document.getElementById("inNoDoc").value;
     const finalFileName = noDoc
       ? `VTC Autoworks Invoice - ${noDoc}`
       : "VTC Autoworks Invoice";
-
     pdf.save(`${finalFileName}.pdf`);
-
-    document.body.removeChild(clonedElement);
   } catch (error) {
     console.error("PDF ERROR:", error);
     alert(
-      "Proses pembuatan PDF gagal. Pastikan koneksi dan pustaka terhubung."
+      "Gagal memproses PDF. Pastikan file dibuka di browser yang mendukung."
     );
+  } finally {
+    printArea.style.cssText = originalCSSText;
+    delButtons.forEach((el) => (el.style.display = ""));
   }
 }
 

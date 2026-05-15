@@ -77,11 +77,11 @@
             <h4>2. Spesifikasi Area & Mesin Hidrant</h4>
             <div class="grid-3">
               <div>
-                <label>Lokasi / Pump Room</label>
-                <input
+                <label>Lokasi / Pump Room</label
+                ><input
                   type="text"
                   id="inLoc"
-                  placeholder="Contoh: Gedung A - Pump Room"
+                  placeholder="Contoh: Gedung A"
                   oninput="updateDoc()"
                 />
               </div>
@@ -94,16 +94,14 @@
                   <option value="Mesin Diesel (Main Pump)">
                     Mesin Diesel (Main Pump)
                   </option>
-                  <option
-                    value="Mesin Volkswagen (Gasoline) & Mesin Diesel (Main Pump)"
-                  >
-                    Mesin Volkswagen (Gasoline) & Mesin Diesel (Main Pump)
+                  <option value="Mesin Volkswagen & Diesel">
+                    Mesin Volkswagen & Diesel
                   </option>
                 </select>
               </div>
               <div>
-                <label>Hour Meter (HM)</label>
-                <input
+                <label>Hour Meter (HM)</label
+                ><input
                   type="text"
                   id="inHM"
                   placeholder="Contoh: 1,245 Jam"
@@ -114,32 +112,32 @@
           </div>
 
           <div class="form-section">
-            <h4>3. Hasil Pengecekan Standar (Checklist)</h4>
+            <h4>3. Hasil Pengecekan Standar</h4>
             <div class="grid-2">
               <div>
-                <label>Sistem Pendingin / Radiator</label>
-                <select id="chkCooling" onchange="updateDoc()">
+                <label>Sistem Pendingin</label
+                ><select id="chkCooling" onchange="updateDoc()">
                   <option>Baik / Normal</option>
                   <option>Perlu Perbaikan</option>
                 </select>
               </div>
               <div>
-                <label>Sistem Bahan Bakar & Filter</label>
-                <select id="chkFuel" onchange="updateDoc()">
+                <label>Jalur Bahan Bakar</label
+                ><select id="chkFuel" onchange="updateDoc()">
                   <option>Baik / Normal</option>
                   <option>Perlu Perbaikan</option>
                 </select>
               </div>
               <div>
-                <label>Kondisi & Volume Oli Mesin</label>
-                <select id="chkOil" onchange="updateDoc()">
+                <label>Oli Mesin</label
+                ><select id="chkOil" onchange="updateDoc()">
                   <option>Baik / Normal</option>
                   <option>Perlu Perbaikan</option>
                 </select>
               </div>
               <div>
-                <label>Sistem Kelistrikan & Aki</label>
-                <select id="chkElectric" onchange="updateDoc()">
+                <label>Kelistrikan & Aki</label
+                ><select id="chkElectric" onchange="updateDoc()">
                   <option>Baik / Normal</option>
                   <option>Perlu Perbaikan</option>
                 </select>
@@ -155,7 +153,7 @@
                 ><input
                   type="text"
                   id="inOilPress"
-                  placeholder="Contoh: 4.5 Bar"
+                  placeholder="4.5 Bar"
                   oninput="updateDoc()"
                 />
               </div>
@@ -164,16 +162,16 @@
                 ><input
                   type="text"
                   id="inTemp"
-                  placeholder="Contoh: 85 °C"
+                  placeholder="85 °C"
                   oninput="updateDoc()"
                 />
               </div>
               <div>
-                <label>Tekanan Air Hidrant</label
+                <label>Tekanan Air</label
                 ><input
                   type="text"
                   id="inWaterPress"
-                  placeholder="Contoh: 8.0 Bar"
+                  placeholder="8.0 Bar"
                   oninput="updateDoc()"
                 />
               </div>
@@ -186,29 +184,29 @@
             <h4>2. Data Kendaraan Pelanggan</h4>
             <div class="grid-3">
               <div>
-                <label>Plat Nomor (No. Polisi)</label>
-                <input
+                <label>Plat Nomor</label
+                ><input
                   type="text"
                   id="inPlat"
-                  placeholder="Contoh: N 1234 ABC"
+                  placeholder="N 1234 ABC"
                   oninput="updateDoc()"
                 />
               </div>
               <div>
-                <label>Merek / Tipe Mobil</label>
-                <input
+                <label>Merek / Tipe Mobil</label
+                ><input
                   type="text"
                   id="inUnit"
-                  placeholder="Contoh: VW Beetle / Toyota Kijang"
+                  placeholder="Toyota Kijang"
                   oninput="updateDoc()"
                 />
               </div>
               <div>
-                <label>Kilometer (KM) Saat Ini</label>
-                <input
+                <label>Kilometer (KM)</label
+                ><input
                   type="text"
                   id="inKM"
-                  placeholder="Contoh: 125.000 KM"
+                  placeholder="125.000 KM"
                   oninput="updateDoc()"
                 />
               </div>
@@ -221,7 +219,7 @@
           <textarea
             id="inNotes"
             rows="2"
-            placeholder="Tuliskan anjuran servis berikutnya atau keluhan..."
+            placeholder="Tuliskan anjuran servis atau keluhan..."
             oninput="updateDoc()"
           ></textarea>
         </div>
@@ -230,24 +228,20 @@
           <h4>Rincian Suku Cadang & Jasa</h4>
           <div class="grid-4">
             <div>
-              <label>Deskripsi (Part / Jasa)</label
+              <label>Deskripsi Item</label
               ><input
                 type="text"
                 id="partDesc"
-                placeholder="Nama suku cadang / jasa servis"
+                placeholder="Nama part / jasa"
               />
             </div>
             <div>
-              <label>Jumlah (Qty)</label
+              <label>Qty</label
               ><input type="number" id="partQty" value="1" min="1" />
             </div>
             <div>
-              <label>Harga Satuan (Rp)</label
-              ><input
-                type="number"
-                id="partPrice"
-                placeholder="Contoh: 150000"
-              />
+              <label>Harga (Rp)</label
+              ><input type="number" id="partPrice" placeholder="150000" />
             </div>
             <div>
               <label>&nbsp;</label><br /><button
@@ -263,61 +257,37 @@
 
         <div class="form-section">
           <h4>Otentikasi Dokumen VTC</h4>
-          <div class="grid-2">
-            <div
-              class="stamp-toggle-box"
-              style="flex-direction: column; align-items: flex-start; gap: 12px"
+          <div
+            class="stamp-toggle-box"
+            style="flex-direction: column; align-items: flex-start; gap: 12px"
+          >
+            <label
+              style="
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                cursor: pointer;
+              "
             >
-              <label
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: 10px;
-                  cursor: pointer;
-                "
-              >
-                <input
-                  type="checkbox"
-                  id="chkSigVTC"
-                  onchange="toggleSigVTC()"
-                  checked
-                />
-                <span><strong>✔ Tanda Tangan VTC</strong></span>
-              </label>
-              <label
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: 10px;
-                  cursor: pointer;
-                "
-              >
-                <input type="checkbox" id="chkStamp" onchange="toggleStamp()" />
-                <span><strong>✔ Stempel Bengkel VTC</strong></span>
-              </label>
-            </div>
-
-            <div class="sig-container">
-              <label style="color: #002b45"
-                >✍️ Area Tanda Tangan Klien / Pelanggan</label
-              >
-              <canvas
-                id="clientSigPad"
-                class="sig-pad"
-                width="260"
-                height="90"
-              ></canvas>
-              <span style="font-size: 0.75em; color: #777"
-                >Gunakan mouse atau sentuhan jari untuk tanda tangan</span
-              ><br />
-              <button
-                type="button"
-                class="btn-clear-sig"
-                onclick="clearClientSig()"
-              >
-                Hapus / Ulangi TTD
-              </button>
-            </div>
+              <input
+                type="checkbox"
+                id="chkSigVTC"
+                onchange="toggleSigVTC()"
+                checked
+              />
+              <span><strong>✔ Tanda Tangan VTC</strong></span>
+            </label>
+            <label
+              style="
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                cursor: pointer;
+              "
+            >
+              <input type="checkbox" id="chkStamp" onchange="toggleStamp()" />
+              <span><strong>✔ Stempel Bengkel VTC</strong></span>
+            </label>
           </div>
         </div>
 
@@ -333,7 +303,7 @@
               <img
                 src="assets/Logo 3.png"
                 alt="Logo VTC"
-                onerror="this.onerror=null; this.src=''; this.alt='[ LOGO VTC ]';"
+                onerror="this.onerror=null; this.src='';"
               />
             </td>
             <td style="width: 85%; text-align: right">
@@ -414,9 +384,9 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th style="width: 33%">Tekanan Oli (Oil Pressure)</th>
-                <th style="width: 33%">Suhu Mesin (Engine Temp)</th>
-                <th style="width: 34%">Tekanan Air Hidrant (Output)</th>
+                <th style="width: 33%">Tekanan Oli</th>
+                <th style="width: 33%">Suhu Mesin</th>
+                <th style="width: 34%">Tekanan Air Hidrant</th>
               </tr>
             </thead>
             <tbody>
@@ -460,9 +430,8 @@
 
         <table class="signature-table">
           <tr>
-            <td>
+            <td id="techSigCol">
               <p>Dikerjakan Oleh,<br /><strong>VTC AUTOWORKS</strong></p>
-
               <div class="sign-space">
                 <img
                   src="assets/TTD Bengkel.jpeg"
@@ -471,7 +440,6 @@
                   alt="[ TTD VTC ]"
                   onerror="this.onerror=null; this.src='';"
                 />
-
                 <img
                   src="assets/Stempel.png"
                   id="outStampImage"
@@ -480,21 +448,16 @@
                   onerror="this.onerror=null; this.src='';"
                 />
               </div>
-
               <span class="sign-name" id="lblSignTech">Nama Teknisi</span>
               <p class="company-contact">Mekanik</p>
             </td>
 
-            <td>
+            <td id="clientSigCol">
               <p>
                 <span id="lblTextSignRight">Diperiksa & Disetujui Oleh,</span
                 ><br /><strong id="lblSignClientCompany">PT Klien</strong>
               </p>
-
-              <div class="sign-space">
-                <img id="renderedClientSig" class="rendered-sig" alt="" />
-              </div>
-
+              <div class="sign-space"></div>
               <span class="sign-name" id="lblSignPIC">Nama PIC</span>
               <p class="company-contact" id="lblRoleRight">
                 Supervisor / Penanggung Jawab
