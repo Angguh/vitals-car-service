@@ -26,7 +26,7 @@
 
         <div class="form-section">
           <h4>1. Informasi Dokumen & Pelanggan</h4>
-          <div class="grid-3">
+          <div class="grid-3" id="topInfoGrid">
             <div>
               <label>No. Nota / Dokumen</label>
               <input
@@ -41,7 +41,7 @@
               <label>Tanggal</label>
               <input type="date" id="inDate" onchange="updateDoc()" />
             </div>
-            <div>
+            <div id="clientFieldWrapper">
               <label id="lblInputClient">Perusahaan Klien (PT)</label>
               <input
                 type="text"
@@ -50,10 +50,8 @@
                 oninput="updateDoc()"
               />
             </div>
-          </div>
-          <div class="grid-2" style="margin-top: 10px">
             <div>
-              <label id="lblInputPIC">Nama PIC (Pengawas)</label>
+              <label id="lblInputPIC">Nama PIC</label>
               <input
                 type="text"
                 id="inPIC"
@@ -62,11 +60,11 @@
               />
             </div>
             <div>
-              <label>Nama Teknisi / Mekanik</label>
+              <label>Kepala Bengkel</label>
               <input
                 type="text"
                 id="inTech"
-                placeholder="Mekanik bertugas"
+                placeholder="Kepala Bengkel"
                 oninput="updateDoc()"
               />
             </div>

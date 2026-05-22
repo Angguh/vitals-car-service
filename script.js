@@ -103,27 +103,27 @@ function toggleMode() {
 
   const currentNoDoc = document.getElementById("inNoDoc").value;
 
-  const clientSigCol = document.getElementById("clientSigCol");
-
-  const techSigCol = document.getElementById("techSigCol");
-
-  if (clientSigCol) {
-    clientSigCol.classList.remove("hidden");
-  }
-
-  if (techSigCol) {
-    techSigCol.style.width = "50%";
-  }
+  // ELEMENT YANG AKAN DIUBAH LAYOUTNYA
+  const infoGrid = document.getElementById("topInfoGrid");
+  const clientField = document.getElementById("clientFieldWrapper");
 
   if (mode === "hidran") {
+    // =========================
+    // MODE HIDRANT
+    // =========================
+
+    // tampilkan field pelanggan
+    clientField.classList.remove("hidden");
+
+    // kembali jadi 3 kolom
+    infoGrid.style.gridTemplateColumns = "1fr 1fr 1fr 1fr 1fr";
+
     document.getElementById("formTitle").innerText =
       "Panel Laporan Maintenance Hidrant";
 
-    document.getElementById("lblInputClient").innerText =
-      "Perusahaan Klien (PT)";
+    document.getElementById("lblInputClient").innerText = "Perusahaan (PT)";
 
-    document.getElementById("lblInputPIC").innerText =
-      "Nama PIC (Pengawas Area)";
+    document.getElementById("lblInputPIC").innerText = "Nama PIC";
 
     document.getElementById("formGroupHidran").classList.remove("hidden");
 
@@ -161,12 +161,21 @@ function toggleMode() {
       document.getElementById("inNoDoc").value = generateDocNo("HM");
     }
   } else {
+    // =========================
+    // MODE SERVIS KENDARAAN
+    // =========================
+
+    // sembunyikan field pelanggan
+    clientField.classList.add("hidden");
+
+    infoGrid.style.gridTemplateColumns = "1.5fr 1fr 1fr 1fr";
+
     document.getElementById("formTitle").innerText =
       "Panel Nota Servis Kendaraan";
 
-    document.getElementById("lblInputClient").innerText = "Nama Pelanggan";
+    document.getElementById("lblInputClient").innerText = "Pelanggan";
 
-    document.getElementById("lblInputPIC").innerText = "No. HP Pelanggan";
+    document.getElementById("lblInputPIC").innerText = "Nama Pelanggan";
 
     document.getElementById("formGroupHidran").classList.add("hidden");
 
@@ -205,7 +214,6 @@ function toggleMode() {
 
   updateDoc();
 }
-
 // ======================================================
 // UPDATE DOCUMENT
 // ======================================================
@@ -234,7 +242,7 @@ function updateDoc() {
 
   const clientName =
     document.getElementById("inClient").value ||
-    (mode === "hidran" ? "PT Klien" : "Pelanggan");
+    (mode === "hidran" ? "PT Klien" : "PELANGGAN");
 
   const picName =
     document.getElementById("inPIC").value || "_______________________";
